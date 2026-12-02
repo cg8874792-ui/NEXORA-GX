@@ -1,201 +1,476 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula Creativa | Mi escuela</title>
 
-   1. Definitions.
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+:root {
+  --purple: #7047e8;
+  --pink: #ff6b9d;
+  --blue: #42bde8;
+  --yellow: #ffca55;
+  --green: #42c98b;
+  --bg: #f7f6ff;
+  --text: #292544;
+  --card: white;
+}
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+header {
+  background: white;
+  padding: 17px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 15px #0000000d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+.logo {
+  color: var(--purple);
+  font-size: 25px;
+  font-weight: 900;
+}
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+nav {
+  display: flex;
+  gap: 22px;
+}
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+}
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+nav a:hover {
+  color: var(--pink);
+}
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+.menu {
+  display: none;
+  border: none;
+  background: var(--purple);
+  color: white;
+  padding: 8px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+.hero {
+  background: linear-gradient(120deg, #7047e8, #a46df4, #ff75a8);
+  color: white;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
+.hero h1 {
+  font-size: clamp(35px, 5vw, 60px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
 
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+.hero p {
+  font-size: 18px;
+  max-width: 500px;
+  margin-bottom: 25px;
+}
 
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
+.hero-image {
+  font-size: 130px;
+  animation: float 3s ease-in-out infinite;
+}
 
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
 
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
+.btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: #47320b;
+  padding: 13px 25px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
 
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
+section {
+  padding: 65px 8%;
+}
 
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
+.section-title h2 {
+  font-size: 32px;
+  color: var(--purple);
+}
 
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+.section-title p {
+  color: #777;
+}
 
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
 
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
+.card {
+  background: var(--card);
+  padding: 27px;
+  border-radius: 20px;
+  box-shadow: 0 7px 25px #51408b12;
+  transition: .3s;
+}
 
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #51408b20;
+}
 
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
+.subject-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
 
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
+.card h3 {
+  margin-bottom: 8px;
+}
 
-   END OF TERMS AND CONDITIONS
+.orange { border-top: 5px solid var(--yellow); }
+.blue { border-top: 5px solid var(--blue); }
+.pink { border-top: 5px solid var(--pink); }
+.green { border-top: 5px solid var(--green); }
 
-   APPENDIX: How to apply the Apache License to your work.
+.schedule {
+  background: #eee9ff;
+}
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
 
-   Copyright [yyyy] [name of copyright owner]
+th, td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+th {
+  background: var(--purple);
+  color: white;
+}
 
-       http://www.apache.org/licenses/LICENSE-2.0
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+.task input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--purple);
+}
+
+.task input:checked + span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.notice {
+  background: linear-gradient(120deg, #ffdf8a, #ffb6c9);
+  border-radius: 20px;
+  padding: 30px;
+  color: #543b3b;
+}
+
+footer {
+  background: #292544;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+footer p {
+  color: #ccc;
+}
+
+@media(max-width: 700px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    text-align: center;
+    flex-direction: column;
+    padding: 60px 7%;
+  }
+
+  .hero-image {
+    font-size: 90px;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 9px 4px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎓 Aula Creativa</div>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+
+  <nav id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#materias">Materias</a>
+    <a href="#horario">Horario</a>
+    <a href="#tareas">Tareas</a>
+    <a href="#avisos">Avisos</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div>
+    <h1>¡Bienvenido a tu mundo de aprendizaje! 🌈</h1>
+    <p>
+      Aprende cosas nuevas, descubre tus talentos
+      y alcanza tus metas. ¡Cada día es una nueva
+      aventura!
+    </p>
+    <a href="#materias" class="btn">Explorar materias 🚀</a>
+  </div>
+
+  <div class="hero-image">📚</div>
+</section>
+
+<section id="materias">
+  <div class="section-title">
+    <h2>📚 Nuestras materias</h2>
+    <p>¡Descubre todo lo que puedes aprender!</p>
+  </div>
+
+  <div class="grid">
+    <article class="card orange">
+      <div class="subject-icon">📐</div>
+      <h3>Matemáticas</h3>
+      <p>Aprende operaciones, geometría y resolución de problemas.</p>
+    </article>
+
+    <article class="card blue">
+      <div class="subject-icon">🔬</div>
+      <h3>Ciencias</h3>
+      <p>Explora la naturaleza, el universo y nuestro cuerpo.</p>
+    </article>
+
+    <article class="card pink">
+      <div class="subject-icon">📖</div>
+      <h3>Comunicación</h3>
+      <p>Mejora tu lectura, escritura y creatividad.</p>
+    </article>
+
+    <article class="card green">
+      <div class="subject-icon">🌎</div>
+      <h3>Historia y Geografía</h3>
+      <p>Conoce culturas, países y acontecimientos históricos.</p>
+    </article>
+
+    <article class="card pink">
+      <div class="subject-icon">🎨</div>
+      <h3>Arte</h3>
+      <p>Expresa tus ideas a través del dibujo y la creatividad.</p>
+    </article>
+
+    <article class="card orange">
+      <div class="subject-icon">💻</div>
+      <h3>Tecnología</h3>
+      <p>Descubre el mundo digital y aprende informática.</p>
+    </article>
+  </div>
+</section>
+
+<section class="schedule" id="horario">
+  <div class="section-title">
+    <h2>🗓️ Horario escolar</h2>
+    <p>Organiza tus actividades de la semana.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Día</th>
+        <th>8:00</th>
+        <th>9:00</th>
+        <th>10:00</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lunes</td>
+        <td>Matemáticas</td>
+        <td>Comunicación</td>
+        <td>Ciencias</td>
+      </tr>
+      <tr>
+        <td>Martes</td>
+        <td>Historia</td>
+        <td>Matemáticas</td>
+        <td>Arte</td>
+      </tr>
+      <tr>
+        <td>Miércoles</td>
+        <td>Ciencias</td>
+        <td>Comunicación</td>
+        <td>Inglés</td>
+      </tr>
+      <tr>
+        <td>Jueves</td>
+        <td>Matemáticas</td>
+        <td>Historia</td>
+        <td>Arte</td>
+      </tr>
+      <tr>
+        <td>Viernes</td>
+        <td>Inglés</td>
+        <td>Ciencias</td>
+        <td>Deporte</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="tareas">
+  <div class="section-title">
+    <h2>✅ Mis tareas</h2>
+    <p>Marca las actividades que ya terminaste.</p>
+  </div>
+
+  <div style="max-width:650px;margin:auto">
+    <label class="task">
+      <input type="checkbox">
+      <span>Resolver ejercicios de matemáticas</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Leer un capítulo de comunicación</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Investigar sobre el sistema solar</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Preparar mi trabajo de historia</span>
+    </label>
+  </div>
+</section>
+
+<section id="avisos">
+  <div class="section-title">
+    <h2>📢 Avisos escolares</h2>
+    <p>¡No te pierdas las novedades!</p>
+  </div>
+
+  <div class="notice">
+    <h3>🌟 ¡Bienvenidos a clases!</h3>
+    <p>
+      Prepárate para un nuevo año lleno de
+      aprendizajes, amistades y experiencias.
+    </p>
+    <br>
+    <h3>🎨 Actividad creativa</h3>
+    <p>
+      Esta semana tendremos actividades de arte
+      y creatividad. ¡Participa!
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🎓 Aula Creativa</h2>
+  <p>Aprender, imaginar y crecer.</p>
+  <p>© 2026 Aula Creativa. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("nav").classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>
